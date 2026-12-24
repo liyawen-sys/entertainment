@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>致特别的你 · 平安夜快乐</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;overflow:hidden;
+  font-family:"Microsoft YaHei",sans-serif;
+  color:#fff8e8;
+  background:radial-gradient(ellipse at 50% 35%,#24445a,#102b40 55%,#071522);
+}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+.snow{
+  position:absolute;top:-20px;color:#fff;
+  animation:fall linear infinite;
+  text-shadow:0 0 8px white;
+}
+@keyframes fall{
+  to{transform:translate3d(35px,110vh,0) rotate(360deg)}
+}
+.stars{
+  position:fixed;inset:0;pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%,#fff,transparent),
+    radial-gradient(2px 2px at 80% 15%,#fff,transparent),
+    radial-gradient(2px 2px at 65% 55%,#fff,transparent),
+    radial-gradient(1px 1px at 30% 75%,#fff,transparent);
+  background-size:230px 200px;
+  opacity:.65;
+}
+.scene{
+  position:relative;z-index:2;
+  min-height:100vh;display:flex;
+  align-items:center;justify-content:center;
+  padding:20px;
+}
+.card{
+  width:min(440px,94vw);text-align:center;
+  padding:32px 25px 35px;
+  border:1px solid #e7c98765;
+  border-radius:22px;
+  background:linear-gradient(145deg,#ffffff13,#ffffff05);
+  backdrop-filter:blur(12px);
+  box-shadow:0 15px 70px #0005,0 0 35px #e8c87a12;
+}
+.topline{
+  letter-spacing:5px;color:#e9cf9b;
+  font-size:11px;margin-bottom:18px;
+}
+h1{
+  font-family:serif;font-weight:400;
+  letter-spacing:5px;font-size:27px;
+  color:#ffe6ae;margin:12px 0;
+}
+.subtitle{font-size:13px;letter-spacing:3px;color:#c7d7df}
+.tree{
+  font-size:78px;margin:15px 0 8px;
+  filter:drop-shadow(0 0 18px #f5d98a);
+  animation:twinkle 2s ease-in-out infinite alternate;
+}
+@keyframes twinkle{
+  from{filter:drop-shadow(0 0 8px #f5d98a)}
+  to{filter:drop-shadow(0 0 28px #fff0b0)}
+}
+.divider{
+  width:70px;height:1px;
+  margin:22px auto;background:#dfc18a;
+}
+.envelope{
+  width:160px;height:108px;margin:30px auto;
+  position:relative;cursor:pointer;
+  background:#9c303d;border-radius:5px;
+  box-shadow:0 8px 25px #0005;
+  transition:transform .3s;
+}
+.envelope:hover{transform:translateY(-5px)}
+.envelope:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(140deg,transparent 49%,#c65b62 50%);
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  z-index:2;
+}
+.envelope:after{
+  content:"✦";position:absolute;left:calc(50% - 13px);
+  top:38px;color:#f6d99b;font-size:25px;z-index:3;
+}
+.env-label{
+  position:absolute;bottom:-28px;width:100%;
+  color:#e7d2ad;font-size:12px;letter-spacing:2px;
+}
+button{
+  border:1px solid #e9d19d;
+  border-radius:30px;padding:12px 27px;
+  background:linear-gradient(120deg,#d8b77a,#fff0c8);
+  color:#533d25;font-size:14px;
+  letter-spacing:2px;cursor:pointer;
+  box-shadow:0 4px 18px #e9d19d30;
+}
+button:hover{filter:brightness(1.1)}
+.hidden{display:none!important}
+.message{
+  font-family:serif;font-size:16px;
+  line-height:2.2;color:#f9e9c9;
+  min-height:150px;white-space:pre-line;
+}
+.signature{
+  color:#d9bd89;font-size:13px;
+  letter-spacing:3px;margin:20px 0;
+}
+.gift{
+  font-size:70px;cursor:pointer;
+  display:inline-block;
+  animation:bounce 1.5s infinite;
+  filter:drop-shadow(0 0 15px #f8d58c);
+}
+@keyframes bounce{
+  50%{transform:translateY(-9px) rotate(4deg)}
+}
+.final{
+  font-family:serif;font-size:22px;
+  color:#ffe6ad;line-height:2;
+  animation:appear 2s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.small{font-size:12px;color:#b9cbd3;letter-spacing:2px}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:10}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div id="snow"></div>
+<canvas id="fireworks"></canvas>
+
+<main class="scene">
+<section class="card">
+  <div class="topline">✧ A LITTLE WISH FOR YOU ✧</div>
+
+  <div id="opening">
+    <div class="tree">🎄</div>
+    <h1>平安夜快乐</h1>
+    <div class="subtitle">MERRY CHRISTMAS EVE</div>
+    <div class="divider"></div>
+    <p class="small">今夜，想送你一份特别的祝福</p>
+    <div class="envelope" onclick="openLetter()">
+      <div class="env-label">点击开启这封信</div>
+    </div>
+    <p class="small">愿温暖与美好，如约而至</p>
+  </div>
+
+  <div id="letter" class="hidden">
+    <div class="tree">🕯️</div>
+    <h1>致特别的你</h1>
+    <div class="divider"></div>
+    <div class="message" id="typed"></div>
+    <div class="signature">—— 一份来自平安夜的祝福</div>
+    <button onclick="showGift()">继续打开惊喜 ✨</button>
+  </div>
+
+  <div id="surprise" class="hidden">
+    <h1>给你准备了一份礼物</h1>
+    <p class="small">愿这份小小的惊喜，带给你一点快乐</p>
+    <div class="divider"></div>
+    <div class="gift" onclick="reveal()">🎁</div>
+    <p class="small">点击礼物，开启最后的祝福</p>
+  </div>
+
+  <div id="ending" class="hidden">
+    <div class="tree">✨🎄✨</div>
+    <div class="final">
+      愿你岁岁平安<br>
+      愿你所遇皆温柔<br>
+      愿你所盼皆有回应<br>
+      愿未来的每一天<br>
+      都有值得期待的小美好
+    </div>
+    <div class="divider"></div>
+    <h1>平安喜乐 · 万事胜意</h1>
+    <p class="signature">MERRY CHRISTMAS ❤️</p>
+    <p class="small">今晚，也请记得好好爱自己。</p>
+  </div>
+</section>
+</main>
+
+<script>
+const snowBox=document.getElementById("snow");
+for(let i=0;i<65;i++){
+  const s=document.createElement("span");
+  s.className="snow";
+  s.textContent="❄";
+  s.style.left=Math.random()*100+"%";
+  s.style.fontSize=(7+Math.random()*12)+"px";
+  s.style.opacity=.25+Math.random()*.7;
+  s.style.animationDuration=(5+Math.random()*9)+"s";
+  s.style.animationDelay=(-Math.random()*12)+"s";
+  snowBox.appendChild(s);
+}
+
+const wish=
+"在这个温柔的平安夜，\n"+
+"愿冬日的寒冷，都被温暖驱散。\n"+
+"愿生活中的小小烦恼，\n"+
+"都化作夜空中转瞬即逝的雪花。\n\n"+
+"不管过去的一年经历了什么，\n"+
+"希望你依然拥有期待明天的勇气，\n"+
+"也拥有认真享受今天的能力。\n\n"+
+"愿你平安，健康，快乐。";
+
+function openLetter(){
+  document.getElementById("opening").classList.add("hidden");
+  document.getElementById("letter").classList.remove("hidden");
+  const el=document.getElementById("typed");
+  let i=0;
+  function type(){
+    if(i<wish.length){
+      el.textContent+=wish[i++];
+      setTimeout(type,75);
+    }
+  }
+  type();
+}
+function showGift(){
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("surprise").classList.remove("hidden");
+}
+function reveal(){
+  document.getElementById("surprise").classList.add("hidden");
+  document.getElementById("ending").classList.remove("hidden");
+  launchFireworks();
+}
+
+function launchFireworks(){
+  const c=document.getElementById("fireworks");
+  const ctx=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  let particles=[];
+  for(let j=0;j<8;j++){
+    const x=Math.random()*c.width;
+    const y=Math.random()*c.height*.55;
+    for(let i=0;i<65;i++){
+      const a=Math.PI*2*i/65;
+      const speed=1+Math.random()*4;
+      particles.push({
+        x,y,
+        vx:Math.cos(a)*speed,
+        vy:Math.sin(a)*speed,
+        life:1,
+        color=["#ffe5a1","#fff","#e9b96d","#ffb8c4"][j%4]
+      });
+    }
+  }
+  function animate(){
+    ctx.clearRect(0,0,c.width,c.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.vy+=.025;
+      p.life-=.012;
+      ctx.globalAlpha=Math.max(0,p.life);
+      ctx.fillStyle=p.color;
+      ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    particles=particles.filter(p=>p.life>0);
+    if(particles.length)requestAnimationFrame(animate);
+    else ctx.clearRect(0,0,c.width,c.height);
+  }
+  animate();
+}
+window.addEventListener("resize",()=>{
+  const c=document.getElementById("fireworks");
+  c.width=innerWidth;c.height=innerHeight;
+});
+</script>
+</body>
+</html>
