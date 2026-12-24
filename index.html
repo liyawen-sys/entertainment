@@ -27,7 +27,7 @@ body {
     linear-gradient(180deg, #07152e, #142c50, #263e60);
 }
 
-/* 星空背景 */
+/* 星空 */
 .stars {
   position: fixed;
   inset: 0;
@@ -58,7 +58,7 @@ body {
   z-index: 4;
 }
 
-/* 页面基础 */
+/* 页面 */
 .page {
   position: relative;
   z-index: 2;
@@ -199,7 +199,7 @@ h1 {
   font-size: 23px;
 }
 
-/* 文字和滚动提示容器 */
+/* 文字容器 */
 .typed-wrapper {
   position: relative;
   width: 100%;
@@ -235,7 +235,7 @@ h1 {
   border-radius: 5px;
 }
 
-/* 向下滑动提示 */
+/* 滚动提示 */
 .scroll-hint {
   position: absolute;
   left: 0;
@@ -246,7 +246,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 8px 4px 5px;
+  padding: 10px 4px 5px;
   color: #9c303d;
   font-size: 12px;
   background: linear-gradient(
@@ -255,15 +255,18 @@ h1 {
     #fffaf0 35%
   );
   pointer-events: none;
+  opacity: 1;
+  visibility: visible;
   transition: opacity .3s;
 }
 
-.scroll-hint.hidden {
-  display: none;
+.scroll-hint.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .hint-arrow {
-  font-size: 21px;
+  font-size: 23px;
   line-height: 1;
   animation: hintMove 1s infinite;
 }
@@ -273,7 +276,7 @@ h1 {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(5px);
+    transform: translateY(6px);
   }
 }
 
@@ -299,7 +302,7 @@ h1 {
   transform: scale(.96);
 }
 
-/* 下一步按钮固定在屏幕底部 */
+/* 下一步按钮 */
 #nextButton {
   position: fixed;
   left: 50%;
@@ -337,7 +340,7 @@ h1 {
   letter-spacing: 2px;
 }
 
-/* 最后页面 */
+/* 最终祝福 */
 .final-text {
   color: #f8dfaa;
   font-size: clamp(24px, 6vw, 36px);
@@ -511,29 +514,33 @@ const hintText = document.getElementById("hintText");
 let letterOpened = false;
 let typingTimer = null;
 let typingIndex = 0;
+let typingFinished = false;
 
 
 /* =========================
-   滚动提示
+   滚动提示逻辑
 ========================= */
 
 function updateScrollHint() {
 
-  const hasMore =
-    typed.scrollHeight > typed.clientHeight + 5;
+  // 只有文字全部加载完成后，才允许判断是否隐藏
+  if (!typingFinished) {
+    scrollHint.classList.remove("is-hidden");
+    return;
+  }
 
   const atBottom =
     typed.scrollTop + typed.clientHeight >=
-    typed.scrollHeight - 5;
+    typed.scrollHeight - 8;
 
-  if (!hasMore || atBottom) {
-    scrollHint.classList.add("hidden");
+  if (atBottom) {
+    scrollHint.classList.add("is-hidden");
   } else {
-    scrollHint.classList.remove("hidden");
+    scrollHint.classList.remove("is-hidden");
   }
 }
 
-/* 监听用户手动滚动 */
+// 监听文字区域的手动滚动
 typed.addEventListener("scroll", updateScrollHint);
 
 
@@ -553,9 +560,12 @@ function openLetter() {
   letter.scrollTop = 0;
 
   typingIndex = 0;
-  typed.textContent = "";
+  typingFinished = false;
 
-  scrollHint.classList.remove("hidden");
+  typed.textContent = "";
+  typed.scrollTop = 0;
+
+  scrollHint.classList.remove("is-hidden");
   hintText.textContent = "祝福正在传递中……";
 
   nextButton.classList.add("hidden");
@@ -573,25 +583,27 @@ function typeText() {
   if (typingIndex < wish.length) {
 
     typed.textContent += wish[typingIndex];
-
     typingIndex++;
 
-    // 文字加载速度
-    typingTimer = setTimeout(typeText, 25);
+    hintText.textContent = "祝福正在传递中……";
+    scrollHint.classList.remove("is-hidden");
 
-    // 判断是否需要显示滚动提示
-    updateScrollHint();
+    typingTimer = setTimeout(typeText, 25);
 
   } else {
 
     typingTimer = null;
+    typingFinished = true;
 
-    // 文字加载完成
     hintText.textContent = "还有更多祝福，向下滑动看看 ↓";
 
-    updateScrollHint();
+    scrollHint.classList.remove("is-hidden");
 
-    // 下一步按钮出现
+    // 等待浏览器完成布局后，再判断滚动位置
+    requestAnimationFrame(() => {
+      updateScrollHint();
+    });
+
     nextButton.classList.remove("hidden");
   }
 }
