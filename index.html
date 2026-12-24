@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>平安夜快乐 🎄</title>
 
 <style>
@@ -11,26 +11,26 @@
   box-sizing: border-box;
 }
 
-html {
+html, body {
+  margin: 0;
+  width: 100%;
   min-height: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  scroll-behavior: smooth;
+  background: #091a35;
+  color: white;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
   overflow-x: hidden;
-  overflow-y: auto;
-  background: linear-gradient(180deg, #07152e, #142c50, #263e60);
-  color: #fff;
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
-  text-align: center;
-  -webkit-overflow-scrolling: touch;
 }
 
-/* 星空背景 */
+/* 背景 */
+body {
+  background:
+    radial-gradient(ellipse at 50% 20%, #243f65 0%, transparent 55%),
+    linear-gradient(180deg, #07152e, #142c50, #263e60);
+}
+
 .stars {
   position: fixed;
   inset: 0;
@@ -41,33 +41,38 @@ body {
     radial-gradient(2px 2px at 70% 20%, #fff, transparent),
     radial-gradient(1px 1px at 40% 70%, #fff, transparent),
     radial-gradient(2px 2px at 85% 65%, #fff, transparent),
-    radial-gradient(1px 1px at 15% 80%, #fff, transparent),
-    radial-gradient(2px 2px at 55% 45%, #fff, transparent);
+    radial-gradient(1px 1px at 15% 80%, #fff, transparent);
   background-size: 250px 250px;
-  opacity: 0.65;
 }
 
-/* 雪花 */
-#snow {
+#snow, #fireworks {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+#snow {
   z-index: 5;
 }
 
-/* 页面 */
-.scene {
+#fireworks {
+  z-index: 4;
+}
+
+/* 页面基础 */
+.page {
   position: relative;
   z-index: 2;
-  width: 100%;
   min-height: 100vh;
-  padding: 55px 20px 45px;
+  width: 100%;
+  padding: 45px 20px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .hidden {
@@ -75,55 +80,47 @@ body {
 }
 
 h1 {
-  font-size: clamp(28px, 7vw, 42px);
   color: #f8dfaa;
+  font-size: clamp(28px, 7vw, 42px);
   text-shadow: 0 0 18px #e8c77b88;
-  margin: 10px 0 20px;
+  margin: 15px 0;
 }
 
 .subtitle {
   color: #d8e4f5;
-  font-size: 15px;
-  letter-spacing: 3px;
-  margin-bottom: 25px;
+  font-size: 14px;
+  letter-spacing: 4px;
 }
 
-.decoration {
-  font-size: 65px;
-  margin: 15px 0;
-  filter: drop-shadow(0 0 15px #f6d99b66);
-}
-
-/* 圣诞树 */
 .tree {
   font-size: 75px;
-  margin: 5px 0 15px;
+  margin: 10px 0;
   animation: glow 2s infinite alternate;
 }
 
 @keyframes glow {
-  from {
-    filter: drop-shadow(0 0 5px #f6d99b);
-  }
-  to {
-    filter: drop-shadow(0 0 22px #f6d99b);
-  }
+  from { filter: drop-shadow(0 0 5px #f6d99b); }
+  to { filter: drop-shadow(0 0 22px #f6d99b); }
+}
+
+.decoration {
+  font-size: 55px;
+  margin: 15px 0;
 }
 
 /* 信封 */
 .envelope {
   width: 160px;
   height: 108px;
-  margin: 30px auto 45px;
+  margin: 35px auto 45px;
   position: relative;
   cursor: pointer;
   background: #9c303d;
   border-radius: 5px;
   box-shadow: 0 8px 25px #0005;
-  transition: transform 0.3s;
+  transition: transform .3s;
   z-index: 6;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
 }
 
 .envelope:hover {
@@ -134,11 +131,7 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    140deg,
-    transparent 49%,
-    #c65b62 50%
-  );
+  background: linear-gradient(140deg, transparent 49%, #c65b62 50%);
   clip-path: polygon(0 0, 100% 0, 50% 60%);
   z-index: 2;
   pointer-events: none;
@@ -165,40 +158,52 @@ h1 {
   pointer-events: none;
 }
 
-/* 祝福信页面 */
+/* 祝福信页面：独立布局 */
 #letter {
-  min-height: 100vh;
-  height: auto;
-  padding: 45px 20px 60px;
-  justify-content: flex-start;
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 25px 16px 100px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  text-align: center;
 }
 
+#letter h1 {
+  margin: 15px 0 20px;
+}
+
+/* 信纸 */
 .letter-card {
   width: 100%;
   max-width: 520px;
-  margin: 15px auto 25px;
-  padding: 28px 22px;
+  margin: 0 auto 30px;
+  padding: 25px 20px;
   border: 1px solid #e7d2ad66;
   border-radius: 15px;
-  background: linear-gradient(
-    145deg,
-    #fffaf0ee,
-    #f4e6ceee
-  );
+  background: #fffaf0;
   color: #604537;
   box-shadow: 0 10px 35px #0004;
 }
 
 .letter-card h2 {
   color: #9c303d;
-  font-size: 25px;
   margin: 0 0 20px;
+  font-size: 23px;
 }
 
+/* 文字区域 */
 #typed {
-  min-height: 100px;
-  max-height: 45vh;
+  min-height: 180px;
+  max-height: 42vh;
   overflow-y: auto;
+  overflow-x: hidden;
   white-space: pre-wrap;
   overflow-wrap: break-word;
   text-align: left;
@@ -207,26 +212,15 @@ h1 {
   color: #604537;
   padding: 5px 8px;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
-  scrollbar-color: #c49a75 transparent;
-}
-
-#typed::-webkit-scrollbar {
-  width: 5px;
-}
-
-#typed::-webkit-scrollbar-thumb {
-  background: #c49a75;
-  border-radius: 5px;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 /* 按钮 */
 .action-button {
   display: block;
-  position: relative;
-  z-index: 10;
   margin: 22px auto;
-  padding: 13px 32px;
+  padding: 13px 30px;
   border: none;
   border-radius: 30px;
   background: linear-gradient(135deg, #c44b56, #8f2637);
@@ -235,17 +229,29 @@ h1 {
   letter-spacing: 2px;
   cursor: pointer;
   box-shadow: 0 5px 18px #0004;
-  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  z-index: 20;
   touch-action: manipulation;
 }
 
-.action-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 22px #0005;
+.action-button:active {
+  transform: scale(.96);
 }
 
-.action-button:active {
-  transform: scale(0.96);
+/* 下一步按钮固定在底部 */
+#nextButton {
+  position: fixed;
+  left: 50%;
+  bottom: max(15px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  max-width: 92vw;
+  z-index: 30;
+}
+
+#nextButton:active {
+  transform: translateX(-50%) scale(.96);
 }
 
 /* 礼物 */
@@ -253,30 +259,20 @@ h1 {
   font-size: 100px;
   margin: 20px 0;
   cursor: pointer;
-  animation: giftBounce 1.5s infinite;
+  animation: bounce 1.5s infinite;
 }
 
-@keyframes giftBounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
 }
 
 .gift-hint {
   color: #e7d2ad;
   letter-spacing: 2px;
-  font-size: 14px;
 }
 
 /* 最后页面 */
-#ending {
-  min-height: 100vh;
-  padding-bottom: 60px;
-}
-
 .final-text {
   color: #f8dfaa;
   font-size: clamp(24px, 6vw, 36px);
@@ -291,39 +287,23 @@ h1 {
   line-height: 2;
 }
 
-/* 烟花 */
-#fireworks {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 4;
-}
-
-/* 手机适配 */
 @media (max-width: 480px) {
-  .scene {
+  .page {
     padding-left: 16px;
     padding-right: 16px;
   }
 
   #letter {
-    padding-top: 35px;
+    padding-top: 20px;
   }
 
   .letter-card {
-    padding: 23px 16px;
+    padding: 22px 16px;
   }
 
   #typed {
     font-size: 15px;
-    line-height: 1.9;
     max-height: 42vh;
-  }
-
-  .action-button {
-    padding: 12px 28px;
   }
 }
 </style>
@@ -336,15 +316,10 @@ h1 {
 <canvas id="fireworks"></canvas>
 
 <!-- 第一页：信封 -->
-<section id="opening" class="scene">
+<section id="opening" class="page">
   <div class="tree">🎄</div>
-
   <h1>平安夜快乐</h1>
-
-  <div class="subtitle">
-    MERRY CHRISTMAS
-  </div>
-
+  <div class="subtitle">MERRY CHRISTMAS</div>
   <div class="decoration">❄️</div>
 
   <p>在这个温暖的夜晚，</p>
@@ -360,8 +335,7 @@ h1 {
 </section>
 
 <!-- 第二页：祝福信 -->
-<section id="letter" class="scene hidden">
-
+<section id="letter" class="hidden">
   <h1>一封平安夜的信</h1>
 
   <div class="letter-card">
@@ -369,17 +343,16 @@ h1 {
     <div id="typed"></div>
   </div>
 
+  <div style="height:30px;"></div>
+
   <button id="nextButton" class="action-button hidden">
     收下祝福，继续前进 →
   </button>
-
 </section>
 
 <!-- 第三页：礼物 -->
-<section id="surprise" class="scene hidden">
-
+<section id="surprise" class="page hidden">
   <h1>还有一份小惊喜</h1>
-
   <p>平安夜当然少不了礼物啦！</p>
 
   <div class="gift" id="giftBox">🎁</div>
@@ -389,12 +362,10 @@ h1 {
   <button id="giftButton" class="action-button">
     打开礼物
   </button>
-
 </section>
 
 <!-- 第四页：最终祝福 -->
-<section id="ending" class="scene hidden">
-
+<section id="ending" class="page hidden">
   <div class="tree">🎄</div>
 
   <div class="final-text">
@@ -413,14 +384,10 @@ h1 {
   <p style="color:#f8dfaa;margin-top:30px;">
     愿所有美好如期而至 ❤️
   </p>
-
 </section>
 
 <script>
-/* =========================
-   祝福内容
-========================= */
-
+/* 祝福文字 */
 const wish =
 `平安夜快乐！🎄
 
@@ -443,11 +410,7 @@ const wish =
 
 圣诞快乐！❤️`;
 
-
-/* =========================
-   页面切换与信件动画
-========================= */
-
+/* 页面元素 */
 const opening = document.getElementById("opening");
 const letter = document.getElementById("letter");
 const surprise = document.getElementById("surprise");
@@ -466,42 +429,33 @@ let typingIndex = 0;
 /* 打开信封 */
 function openLetter() {
   if (letterOpened) return;
-
   letterOpened = true;
 
   opening.classList.add("hidden");
   letter.classList.remove("hidden");
 
-  window.scrollTo({
-    top: 0,
-    behavior: "instant"
-  });
+  letter.scrollTop = 0;
+  document.body.style.overflow = "hidden";
 
   typingIndex = 0;
   typed.textContent = "";
-
   typeText();
 }
 
-/* 逐字显示祝福文字 */
+/* 逐字加载 */
 function typeText() {
   if (typingIndex < wish.length) {
     typed.textContent += wish[typingIndex];
     typingIndex++;
 
-    // 文字显示速度：25毫秒一个字符
     typingTimer = setTimeout(typeText, 25);
-
-    // 自动滚动到最新显示的文字
-    typed.scrollTop = typed.scrollHeight;
-
   } else {
     typingTimer = null;
     nextButton.classList.remove("hidden");
   }
 }
 
-/* 点击下一步 */
+/* 进入礼物页面 */
 function showGift() {
   if (typingTimer !== null) {
     clearTimeout(typingTimer);
@@ -511,23 +465,19 @@ function showGift() {
   letter.classList.add("hidden");
   surprise.classList.remove("hidden");
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  document.body.style.overflow = "";
+  window.scrollTo(0, 0);
 }
 
-/* 打开礼物 */
+/* 进入最后页面 */
 function showEnding() {
   surprise.classList.add("hidden");
   ending.classList.remove("hidden");
 
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-
   launchFireworks();
+
+  document.body.style.overflow = "";
+  window.scrollTo(0, 0);
 }
 
 openEnvelope.addEventListener("click", openLetter);
@@ -536,25 +486,17 @@ giftButton.addEventListener("click", showEnding);
 giftBox.addEventListener("click", showEnding);
 
 
-/* =========================
-   飘雪动画
-========================= */
-
+/* 飘雪动画 */
 const snowCanvas = document.getElementById("snow");
 const snowCtx = snowCanvas.getContext("2d");
-
 let snowflakes = [];
 
 function resizeSnow() {
   snowCanvas.width = window.innerWidth;
   snowCanvas.height = window.innerHeight;
-
   snowflakes = [];
 
-  const count = Math.min(
-    100,
-    Math.floor(window.innerWidth / 5)
-  );
+  const count = Math.min(100, Math.floor(window.innerWidth / 5));
 
   for (let i = 0; i < count; i++) {
     snowflakes.push({
@@ -568,25 +510,12 @@ function resizeSnow() {
 }
 
 function drawSnow() {
-  snowCtx.clearRect(
-    0, 0,
-    snowCanvas.width,
-    snowCanvas.height
-  );
-
+  snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
   snowCtx.fillStyle = "rgba(255,255,255,0.8)";
 
   snowflakes.forEach(flake => {
     snowCtx.beginPath();
-
-    snowCtx.arc(
-      flake.x,
-      flake.y,
-      flake.radius,
-      0,
-      Math.PI * 2
-    );
-
+    snowCtx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
     snowCtx.fill();
 
     flake.y += flake.speed;
@@ -597,13 +526,8 @@ function drawSnow() {
       flake.x = Math.random() * snowCanvas.width;
     }
 
-    if (flake.x > snowCanvas.width) {
-      flake.x = 0;
-    }
-
-    if (flake.x < 0) {
-      flake.x = snowCanvas.width;
-    }
+    if (flake.x > snowCanvas.width) flake.x = 0;
+    if (flake.x < 0) flake.x = snowCanvas.width;
   });
 
   requestAnimationFrame(drawSnow);
@@ -613,13 +537,9 @@ resizeSnow();
 drawSnow();
 
 
-/* =========================
-   烟花动画
-========================= */
-
+/* 烟花动画 */
 const fireCanvas = document.getElementById("fireworks");
 const fireCtx = fireCanvas.getContext("2d");
-
 let particles = [];
 let fireworksStarted = false;
 
@@ -629,45 +549,30 @@ function resizeFireworks() {
 }
 
 function createFirework(x, y) {
-  const colors = [
-    "#ffdf8a",
-    "#ff758f",
-    "#8be9fd",
-    "#caa6ff",
-    "#ffffff"
-  ];
-
-  const color = colors[
-    Math.floor(Math.random() * colors.length)
-  ];
+  const colors = ["#ffdf8a", "#ff758f", "#8be9fd", "#caa6ff", "#ffffff"];
+  const color = colors[Math.floor(Math.random() * colors.length)];
 
   for (let i = 0; i < 45; i++) {
     const angle = Math.random() * Math.PI * 2;
     const speed = Math.random() * 4 + 1;
 
     particles.push({
-      x: x,
-      y: y,
+      x, y,
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       alpha: 1,
-      color: color,
+      color,
       size: Math.random() * 2 + 1
     });
   }
 }
 
 function drawFireworks() {
-  fireCtx.clearRect(
-    0, 0,
-    fireCanvas.width,
-    fireCanvas.height
-  );
+  fireCtx.clearRect(0, 0, fireCanvas.width, fireCanvas.height);
 
   particles.forEach((p, index) => {
     p.x += p.vx;
     p.y += p.vy;
-
     p.vy += 0.025;
     p.vx *= 0.99;
     p.vy *= 0.99;
@@ -675,17 +580,8 @@ function drawFireworks() {
 
     fireCtx.globalAlpha = Math.max(0, p.alpha);
     fireCtx.fillStyle = p.color;
-
     fireCtx.beginPath();
-
-    fireCtx.arc(
-      p.x,
-      p.y,
-      p.size,
-      0,
-      Math.PI * 2
-    );
-
+    fireCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
     fireCtx.fill();
 
     if (p.alpha <= 0) {
@@ -694,22 +590,20 @@ function drawFireworks() {
   });
 
   fireCtx.globalAlpha = 1;
-
   requestAnimationFrame(drawFireworks);
 }
 
 function launchFireworks() {
   if (fireworksStarted) return;
-
   fireworksStarted = true;
 
   let count = 0;
 
   const timer = setInterval(() => {
-    const x = Math.random() * fireCanvas.width;
-    const y = Math.random() * fireCanvas.height * 0.55 + 30;
-
-    createFirework(x, y);
+    createFirework(
+      Math.random() * fireCanvas.width,
+      Math.random() * fireCanvas.height * 0.55 + 30
+    );
 
     count++;
 
@@ -726,7 +620,6 @@ window.addEventListener("resize", () => {
   resizeSnow();
   resizeFireworks();
 });
-
 </script>
 
 </body>
