@@ -4,134 +4,123 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>致特别的你 · 平安夜快乐</title>
+<title>平安夜快乐 🎄</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  overflow: hidden;
-  font-family: "Microsoft YaHei", sans-serif;
-  color: #fff8e8;
-  background: radial-gradient(ellipse at 50% 35%, #24445a, #102b40 55%, #071522);
-}
-
-#snow {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-}
-
-.snow {
-  position: absolute;
-  top: -20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #07152e, #142c50, #263e60);
   color: #fff;
-  animation: fall linear infinite;
-  text-shadow: 0 0 8px white;
-  pointer-events: none;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  text-align: center;
+  -webkit-overflow-scrolling: touch;
 }
 
-@keyframes fall {
-  to {
-    transform: translate3d(35px, 110vh, 0) rotate(360deg);
-  }
-}
-
+/* 星空背景 */
 .stars {
   position: fixed;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
   background-image:
-    radial-gradient(2px 2px at 10% 20%, #fff, transparent),
-    radial-gradient(2px 2px at 80% 15%, #fff, transparent),
-    radial-gradient(2px 2px at 65% 55%, #fff, transparent),
-    radial-gradient(1px 1px at 30% 75%, #fff, transparent);
-  background-size: 230px 200px;
-  opacity: .65;
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(2px 2px at 70% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff, transparent),
+    radial-gradient(2px 2px at 85% 65%, #fff, transparent),
+    radial-gradient(1px 1px at 15% 80%, #fff, transparent),
+    radial-gradient(2px 2px at 55% 45%, #fff, transparent);
+  background-size: 250px 250px;
+  opacity: 0.65;
 }
 
+/* 雪花 */
+#snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* 页面 */
 .scene {
   position: relative;
   z-index: 2;
+  width: 100%;
   min-height: 100vh;
+  padding: 55px 20px 45px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: center;
-  padding: 20px;
+  align-items: center;
 }
 
-.card {
-  width: min(440px, 94vw);
-  text-align: center;
-  padding: 32px 25px 35px;
-  border: 1px solid #e7c98765;
-  border-radius: 22px;
-  background: linear-gradient(145deg, #ffffff13, #ffffff05);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 15px 70px #0005, 0 0 35px #e8c87a12;
-}
-
-.topline {
-  letter-spacing: 5px;
-  color: #e9cf9b;
-  font-size: 11px;
-  margin-bottom: 18px;
+.hidden {
+  display: none !important;
 }
 
 h1 {
-  font-family: serif;
-  font-weight: 400;
-  letter-spacing: 5px;
-  font-size: 27px;
-  color: #ffe6ae;
-  margin: 12px 0;
+  font-size: clamp(28px, 7vw, 42px);
+  color: #f8dfaa;
+  text-shadow: 0 0 18px #e8c77b88;
+  margin: 10px 0 20px;
 }
 
 .subtitle {
-  font-size: 13px;
+  color: #d8e4f5;
+  font-size: 15px;
   letter-spacing: 3px;
-  color: #c7d7df;
+  margin-bottom: 25px;
 }
 
+.decoration {
+  font-size: 65px;
+  margin: 15px 0;
+  filter: drop-shadow(0 0 15px #f6d99b66);
+}
+
+/* 圣诞树 */
 .tree {
-  font-size: 78px;
-  margin: 15px 0 8px;
-  filter: drop-shadow(0 0 18px #f5d98a);
-  animation: twinkle 2s ease-in-out infinite alternate;
+  font-size: 75px;
+  margin: 5px 0 15px;
+  animation: glow 2s infinite alternate;
 }
 
-@keyframes twinkle {
+@keyframes glow {
   from {
-    filter: drop-shadow(0 0 8px #f5d98a);
+    filter: drop-shadow(0 0 5px #f6d99b);
   }
   to {
-    filter: drop-shadow(0 0 28px #fff0b0);
+    filter: drop-shadow(0 0 22px #f6d99b);
   }
 }
 
-.divider {
-  width: 70px;
-  height: 1px;
-  margin: 22px auto;
-  background: #dfc18a;
-}
-
-/* 信封：增加点击层级和触摸支持 */
+/* 信封 */
 .envelope {
   width: 160px;
   height: 108px;
-  margin: 30px auto;
+  margin: 30px auto 45px;
   position: relative;
   cursor: pointer;
   background: #9c303d;
   border-radius: 5px;
   box-shadow: 0 8px 25px #0005;
-  transition: transform .3s;
+  transition: transform 0.3s;
   z-index: 6;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
@@ -141,17 +130,21 @@ h1 {
   transform: translateY(-5px);
 }
 
-.envelope::before {
+.envelope:before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(140deg, transparent 49%, #c65b62 50%);
+  background: linear-gradient(
+    140deg,
+    transparent 49%,
+    #c65b62 50%
+  );
   clip-path: polygon(0 0, 100% 0, 50% 60%);
   z-index: 2;
   pointer-events: none;
 }
 
-.envelope::after {
+.envelope:after {
   content: "✦";
   position: absolute;
   left: calc(50% - 13px);
@@ -164,7 +157,7 @@ h1 {
 
 .env-label {
   position: absolute;
-  bottom: -28px;
+  bottom: -30px;
   width: 100%;
   color: #e7d2ad;
   font-size: 12px;
@@ -172,88 +165,166 @@ h1 {
   pointer-events: none;
 }
 
-button {
-  border: 1px solid #e9d19d;
+/* 祝福信页面 */
+#letter {
+  min-height: 100vh;
+  height: auto;
+  padding: 45px 20px 60px;
+  justify-content: flex-start;
+}
+
+.letter-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 15px auto 25px;
+  padding: 28px 22px;
+  border: 1px solid #e7d2ad66;
+  border-radius: 15px;
+  background: linear-gradient(
+    145deg,
+    #fffaf0ee,
+    #f4e6ceee
+  );
+  color: #604537;
+  box-shadow: 0 10px 35px #0004;
+}
+
+.letter-card h2 {
+  color: #9c303d;
+  font-size: 25px;
+  margin: 0 0 20px;
+}
+
+#typed {
+  min-height: 100px;
+  max-height: 45vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  text-align: left;
+  line-height: 2;
+  font-size: 16px;
+  color: #604537;
+  padding: 5px 8px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #c49a75 transparent;
+}
+
+#typed::-webkit-scrollbar {
+  width: 5px;
+}
+
+#typed::-webkit-scrollbar-thumb {
+  background: #c49a75;
+  border-radius: 5px;
+}
+
+/* 按钮 */
+.action-button {
+  display: block;
+  position: relative;
+  z-index: 10;
+  margin: 22px auto;
+  padding: 13px 32px;
+  border: none;
   border-radius: 30px;
-  padding: 12px 27px;
-  background: linear-gradient(120deg, #d8b77a, #fff0c8);
-  color: #533d25;
-  font-size: 14px;
+  background: linear-gradient(135deg, #c44b56, #8f2637);
+  color: white;
+  font-size: 16px;
   letter-spacing: 2px;
   cursor: pointer;
-  box-shadow: 0 4px 18px #e9d19d30;
+  box-shadow: 0 5px 18px #0004;
+  transition: transform 0.2s, box-shadow 0.2s;
   touch-action: manipulation;
 }
 
-button:hover {
-  filter: brightness(1.1);
+.action-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #0005;
 }
 
-.hidden {
-  display: none !important;
+.action-button:active {
+  transform: scale(0.96);
 }
 
-.message {
-  font-family: serif;
-  font-size: 16px;
-  line-height: 2.2;
-  color: #f9e9c9;
-  min-height: 150px;
-  white-space: pre-line;
+/* 礼物 */
+.gift {
+  font-size: 100px;
+  margin: 20px 0;
+  cursor: pointer;
+  animation: giftBounce 1.5s infinite;
 }
 
-.signature {
-  color: #d9bd89;
-  font-size: 13px;
-  letter-spacing: 3px;
+@keyframes giftBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.gift-hint {
+  color: #e7d2ad;
+  letter-spacing: 2px;
+  font-size: 14px;
+}
+
+/* 最后页面 */
+#ending {
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+.final-text {
+  color: #f8dfaa;
+  font-size: clamp(24px, 6vw, 36px);
+  line-height: 1.8;
+  text-shadow: 0 0 20px #f8dfaa88;
   margin: 20px 0;
 }
 
-.gift {
-  font-size: 70px;
-  cursor: pointer;
-  display: inline-block;
-  animation: bounce 1.5s infinite;
-  filter: drop-shadow(0 0 15px #f8d58c);
-  touch-action: manipulation;
-}
-
-@keyframes bounce {
-  50% {
-    transform: translateY(-9px) rotate(4deg);
-  }
-}
-
-.final {
-  font-family: serif;
-  font-size: 22px;
-  color: #ffe6ad;
+.final-subtitle {
+  color: #d8e4f5;
+  font-size: 16px;
   line-height: 2;
-  animation: appear 2s ease;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.small {
-  font-size: 12px;
-  color: #b9cbd3;
-  letter-spacing: 2px;
-}
-
+/* 烟花 */
 #fireworks {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  z-index: 10;
+  z-index: 4;
+}
+
+/* 手机适配 */
+@media (max-width: 480px) {
+  .scene {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #letter {
+    padding-top: 35px;
+  }
+
+  .letter-card {
+    padding: 23px 16px;
+  }
+
+  #typed {
+    font-size: 15px;
+    line-height: 1.9;
+    max-height: 42vh;
+  }
+
+  .action-button {
+    padding: 12px 28px;
+  }
 }
 </style>
 </head>
@@ -261,262 +332,399 @@ button:hover {
 <body>
 
 <div class="stars"></div>
-<div id="snow"></div>
+<canvas id="snow"></canvas>
 <canvas id="fireworks"></canvas>
 
-<main class="scene">
-<section class="card">
+<!-- 第一页：信封 -->
+<section id="opening" class="scene">
+  <div class="tree">🎄</div>
 
-  <div class="topline">✧ A LITTLE WISH FOR YOU ✧</div>
+  <h1>平安夜快乐</h1>
 
-  <!-- 初始页面 -->
-  <div id="opening">
-    <div class="tree">🎄</div>
-
-    <h1>平安夜快乐</h1>
-
-    <div class="subtitle">MERRY CHRISTMAS EVE</div>
-
-    <div class="divider"></div>
-
-    <p class="small">今夜，想送你一份特别的祝福</p>
-
-    <div class="envelope" id="openEnvelope">
-      <div class="env-label">点击开启这封信</div>
-    </div>
-
-    <p class="small">愿温暖与美好，如约而至</p>
+  <div class="subtitle">
+    MERRY CHRISTMAS
   </div>
 
-  <!-- 祝福信件 -->
-  <div id="letter" class="hidden">
+  <div class="decoration">❄️</div>
 
-    <div class="tree">🕯️</div>
+  <p>在这个温暖的夜晚，</p>
+  <p>有一份特别的祝福想送给你。</p>
 
-    <h1>致特别的你</h1>
-
-    <div class="divider"></div>
-
-    <div class="message" id="typed"></div>
-
-    <div class="signature">—— 一份来自平安夜的祝福</div>
-
-    <button id="giftButton">继续打开惊喜 ✨</button>
+  <div class="envelope" id="openEnvelope">
+    <div class="env-label">点击开启这封信</div>
   </div>
 
-  <!-- 礼物页面 -->
-  <div id="surprise" class="hidden">
+  <p style="color:#c7d7ed;font-size:13px;">
+    愿冬日的温柔，伴你度过每一天
+  </p>
+</section>
 
-    <h1>给你准备了一份礼物</h1>
+<!-- 第二页：祝福信 -->
+<section id="letter" class="scene hidden">
 
-    <p class="small">愿这份小小的惊喜，带给你一点快乐</p>
+  <h1>一封平安夜的信</h1>
 
-    <div class="divider"></div>
-
-    <div class="gift" id="openGift">🎁</div>
-
-    <p class="small">点击礼物，开启最后的祝福</p>
+  <div class="letter-card">
+    <h2>亲爱的朋友：</h2>
+    <div id="typed"></div>
   </div>
 
-  <!-- 最终祝福 -->
-  <div id="ending" class="hidden">
-
-    <div class="tree">✨🎄✨</div>
-
-    <div class="final">
-      愿你岁岁平安<br>
-      愿你所遇皆温柔<br>
-      愿你所盼皆有回应<br>
-      愿未来的每一天<br>
-      都有值得期待的小美好
-    </div>
-
-    <div class="divider"></div>
-
-    <h1>平安喜乐 · 万事胜意</h1>
-
-    <p class="signature">MERRY CHRISTMAS ❤️</p>
-
-    <p class="small">今晚，也请记得好好爱自己。</p>
-  </div>
+  <button id="nextButton" class="action-button hidden">
+    收下祝福，继续前进 →
+  </button>
 
 </section>
-</main>
+
+<!-- 第三页：礼物 -->
+<section id="surprise" class="scene hidden">
+
+  <h1>还有一份小惊喜</h1>
+
+  <p>平安夜当然少不了礼物啦！</p>
+
+  <div class="gift" id="giftBox">🎁</div>
+
+  <div class="gift-hint">点击礼物，打开惊喜</div>
+
+  <button id="giftButton" class="action-button">
+    打开礼物
+  </button>
+
+</section>
+
+<!-- 第四页：最终祝福 -->
+<section id="ending" class="scene hidden">
+
+  <div class="tree">🎄</div>
+
+  <div class="final-text">
+    Merry Christmas!<br>
+    平安喜乐，万事顺遂
+  </div>
+
+  <div class="decoration">🎆 ✨ 🎆</div>
+
+  <p class="final-subtitle">
+    愿你有温暖的冬天，<br>
+    有期待的未来，<br>
+    也有一直陪伴在身边的人。
+  </p>
+
+  <p style="color:#f8dfaa;margin-top:30px;">
+    愿所有美好如期而至 ❤️
+  </p>
+
+</section>
 
 <script>
+/* =========================
+   祝福内容
+========================= */
 
-/* 雪花效果 */
-const snowBox = document.getElementById("snow");
-
-for (let i = 0; i < 65; i++) {
-  const s = document.createElement("span");
-
-  s.className = "snow";
-  s.textContent = "❄";
-
-  s.style.left = Math.random() * 100 + "%";
-  s.style.fontSize = (7 + Math.random() * 12) + "px";
-  s.style.opacity = .25 + Math.random() * .7;
-  s.style.animationDuration = (5 + Math.random() * 9) + "s";
-  s.style.animationDelay = (-Math.random() * 12) + "s";
-
-  snowBox.appendChild(s);
-}
-
-/* 祝福内容 */
 const wish =
-"在这个温柔的平安夜，\n" +
-"愿冬日的寒冷，都被温暖驱散。\n" +
-"愿生活中的小小烦恼，\n" +
-"都化作夜空中转瞬即逝的雪花。\n\n" +
-"不管过去的一年经历了什么，\n" +
-"希望你依然拥有期待明天的勇气，\n" +
-"也拥有认真享受今天的能力。\n\n" +
-"愿你平安，健康，快乐。";
+`平安夜快乐！🎄
 
-/* 页面元素 */
+虽然冬天有些寒冷，
+但希望你的生活始终充满温暖。
+
+愿新的一年里，
+所有努力都有回报，
+所有期待都能实现。
+
+愿你每天都有好心情，
+遇到的人都温柔，
+走过的路都有惊喜。
+
+愿平安、健康、快乐，
+一直陪伴在你身边。
+
+愿你所求皆如愿，
+所行皆坦途。
+
+圣诞快乐！❤️`;
+
+
+/* =========================
+   页面切换与信件动画
+========================= */
+
 const opening = document.getElementById("opening");
 const letter = document.getElementById("letter");
 const surprise = document.getElementById("surprise");
 const ending = document.getElementById("ending");
+
 const typed = document.getElementById("typed");
+const openEnvelope = document.getElementById("openEnvelope");
+const nextButton = document.getElementById("nextButton");
+const giftButton = document.getElementById("giftButton");
+const giftBox = document.getElementById("giftBox");
 
-/* 防止重复点击 */
 let letterOpened = false;
-let giftOpened = false;
 let typingTimer = null;
+let typingIndex = 0;
 
-/* 打开信件 */
+/* 打开信封 */
 function openLetter() {
-
   if (letterOpened) return;
+
   letterOpened = true;
 
   opening.classList.add("hidden");
   letter.classList.remove("hidden");
 
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+
+  typingIndex = 0;
   typed.textContent = "";
 
-  let i = 0;
-
-  function type() {
-
-    if (i < wish.length) {
-      typed.textContent += wish[i];
-      i++;
-
-      typingTimer = setTimeout(type, 75);
-    }
-  }
-
-  type();
+  typeText();
 }
 
-/* 进入礼物页面 */
-function showGift() {
+/* 逐字显示祝福文字 */
+function typeText() {
+  if (typingIndex < wish.length) {
+    typed.textContent += wish[typingIndex];
+    typingIndex++;
 
-  if (typingTimer) {
+    // 文字显示速度：25毫秒一个字符
+    typingTimer = setTimeout(typeText, 25);
+
+    // 自动滚动到最新显示的文字
+    typed.scrollTop = typed.scrollHeight;
+
+  } else {
+    typingTimer = null;
+    nextButton.classList.remove("hidden");
+  }
+}
+
+/* 点击下一步 */
+function showGift() {
+  if (typingTimer !== null) {
     clearTimeout(typingTimer);
+    typingTimer = null;
   }
 
   letter.classList.add("hidden");
   surprise.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
-/* 开启最终祝福 */
-function reveal() {
-
-  if (giftOpened) return;
-  giftOpened = true;
-
+/* 打开礼物 */
+function showEnding() {
   surprise.classList.add("hidden");
   ending.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 
   launchFireworks();
 }
 
-/* 绑定点击事件 */
-document.getElementById("openEnvelope")
-  .addEventListener("click", openLetter);
+openEnvelope.addEventListener("click", openLetter);
+nextButton.addEventListener("click", showGift);
+giftButton.addEventListener("click", showEnding);
+giftBox.addEventListener("click", showEnding);
 
-document.getElementById("giftButton")
-  .addEventListener("click", showGift);
 
-document.getElementById("openGift")
-  .addEventListener("click", reveal);
+/* =========================
+   飘雪动画
+========================= */
 
-/* 烟花效果 */
-function launchFireworks() {
+const snowCanvas = document.getElementById("snow");
+const snowCtx = snowCanvas.getContext("2d");
 
-  const c = document.getElementById("fireworks");
-  const ctx = c.getContext("2d");
+let snowflakes = [];
 
-  c.width = window.innerWidth;
-  c.height = window.innerHeight;
+function resizeSnow() {
+  snowCanvas.width = window.innerWidth;
+  snowCanvas.height = window.innerHeight;
 
-  let particles = [];
+  snowflakes = [];
 
-  for (let j = 0; j < 8; j++) {
+  const count = Math.min(
+    100,
+    Math.floor(window.innerWidth / 5)
+  );
 
-    const x = Math.random() * c.width;
-    const y = Math.random() * c.height * .55;
-
-    for (let i = 0; i < 65; i++) {
-
-      const a = Math.PI * 2 * i / 65;
-      const speed = 1 + Math.random() * 4;
-
-      particles.push({
-        x,
-        y,
-        vx: Math.cos(a) * speed,
-        vy: Math.sin(a) * speed,
-        life: 1,
-        color: ["#ffe5a1", "#fff", "#e9b96d", "#ffb8c4"][j % 4]
-      });
-    }
-  }
-
-  function animate() {
-
-    ctx.clearRect(0, 0, c.width, c.height);
-
-    particles.forEach(p => {
-
-      p.x += p.vx;
-      p.y += p.vy;
-      p.vy += .025;
-      p.life -= .012;
-
-      ctx.globalAlpha = Math.max(0, p.life);
-      ctx.fillStyle = p.color;
-
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
-      ctx.fill();
+  for (let i = 0; i < count; i++) {
+    snowflakes.push({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      radius: Math.random() * 3 + 1,
+      speed: Math.random() * 1.5 + 0.5,
+      drift: Math.random() * 0.8 - 0.4
     });
-
-    ctx.globalAlpha = 1;
-
-    particles = particles.filter(p => p.life > 0);
-
-    if (particles.length) {
-      requestAnimationFrame(animate);
-    } else {
-      ctx.clearRect(0, 0, c.width, c.height);
-    }
   }
-
-  animate();
 }
 
-/* 页面尺寸变化 */
+function drawSnow() {
+  snowCtx.clearRect(
+    0, 0,
+    snowCanvas.width,
+    snowCanvas.height
+  );
+
+  snowCtx.fillStyle = "rgba(255,255,255,0.8)";
+
+  snowflakes.forEach(flake => {
+    snowCtx.beginPath();
+
+    snowCtx.arc(
+      flake.x,
+      flake.y,
+      flake.radius,
+      0,
+      Math.PI * 2
+    );
+
+    snowCtx.fill();
+
+    flake.y += flake.speed;
+    flake.x += flake.drift;
+
+    if (flake.y > snowCanvas.height) {
+      flake.y = -5;
+      flake.x = Math.random() * snowCanvas.width;
+    }
+
+    if (flake.x > snowCanvas.width) {
+      flake.x = 0;
+    }
+
+    if (flake.x < 0) {
+      flake.x = snowCanvas.width;
+    }
+  });
+
+  requestAnimationFrame(drawSnow);
+}
+
+resizeSnow();
+drawSnow();
+
+
+/* =========================
+   烟花动画
+========================= */
+
+const fireCanvas = document.getElementById("fireworks");
+const fireCtx = fireCanvas.getContext("2d");
+
+let particles = [];
+let fireworksStarted = false;
+
+function resizeFireworks() {
+  fireCanvas.width = window.innerWidth;
+  fireCanvas.height = window.innerHeight;
+}
+
+function createFirework(x, y) {
+  const colors = [
+    "#ffdf8a",
+    "#ff758f",
+    "#8be9fd",
+    "#caa6ff",
+    "#ffffff"
+  ];
+
+  const color = colors[
+    Math.floor(Math.random() * colors.length)
+  ];
+
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = Math.random() * 4 + 1;
+
+    particles.push({
+      x: x,
+      y: y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      color: color,
+      size: Math.random() * 2 + 1
+    });
+  }
+}
+
+function drawFireworks() {
+  fireCtx.clearRect(
+    0, 0,
+    fireCanvas.width,
+    fireCanvas.height
+  );
+
+  particles.forEach((p, index) => {
+    p.x += p.vx;
+    p.y += p.vy;
+
+    p.vy += 0.025;
+    p.vx *= 0.99;
+    p.vy *= 0.99;
+    p.alpha -= 0.012;
+
+    fireCtx.globalAlpha = Math.max(0, p.alpha);
+    fireCtx.fillStyle = p.color;
+
+    fireCtx.beginPath();
+
+    fireCtx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI * 2
+    );
+
+    fireCtx.fill();
+
+    if (p.alpha <= 0) {
+      particles.splice(index, 1);
+    }
+  });
+
+  fireCtx.globalAlpha = 1;
+
+  requestAnimationFrame(drawFireworks);
+}
+
+function launchFireworks() {
+  if (fireworksStarted) return;
+
+  fireworksStarted = true;
+
+  let count = 0;
+
+  const timer = setInterval(() => {
+    const x = Math.random() * fireCanvas.width;
+    const y = Math.random() * fireCanvas.height * 0.55 + 30;
+
+    createFirework(x, y);
+
+    count++;
+
+    if (count >= 12) {
+      clearInterval(timer);
+    }
+  }, 450);
+}
+
+resizeFireworks();
+drawFireworks();
+
 window.addEventListener("resize", () => {
-
-  const c = document.getElementById("fireworks");
-
-  c.width = window.innerWidth;
-  c.height = window.innerHeight;
+  resizeSnow();
+  resizeFireworks();
 });
 
 </script>
